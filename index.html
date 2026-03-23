@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>L vs T Perceptron</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>L vs T Perceptron</h1>
+
+  <p>Draw an L or T on the 5x5 grid, then classify or save it as a training sample.</p>
+
+  <div id="grid" class="grid"></div>
+
+  <div class="buttons">
+    <button id="classifyBtn">Classify</button>
+    <button id="clearBtn">Clear</button>
+  </div>
+
+  <div class="buttons">
+    <!-- Your own annotation -->
+    <button id="saveLBtn">Save as L (-1)</button>
+    <button id="saveTBtn">Save as T (+1)</button>
+    <button id="trainUserBtn">Train on User Data</button>
+  </div>
+
+  <div class="buttons">
+    <!-- Built-in 100+ samples -->
+    <button id="trainBuiltInBtn">Train on Built-in 100+ Samples</button>
+  </div>
+
+  <p id="result">Result: (none yet)</p>
+  <p id="stats"></p>
+
+  <!-- Build 5x5 grid -->
+  <script>
+    const grid = document.getElementById('grid');
+    const size = 5;
+    for (let i = 0; i < size * size; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.addEventListener('click', () => {
+        cell.classList.toggle('on');
+      });
+      grid.appendChild(cell);
+    }
+  </script>
+
+  <script src="data.js"></script>
+  <script src="perceptron.js"></script>
+</body>
+</html>
